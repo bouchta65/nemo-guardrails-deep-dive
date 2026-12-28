@@ -1,5 +1,5 @@
 fastapi
-mcp[cli]
+mcp[cli]<2
 python-dotenv
 google-genai
 uvicorn
