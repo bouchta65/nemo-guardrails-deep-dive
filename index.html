@@ -1,0 +1,13 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chatbot</title>
+<style>
+body{font:16px sans-serif;max-width:600px;margin:2rem auto;padding:0 1rem}#chat{height:60vh;overflow:auto;border:1px solid #ccc;padding:1rem;margin-bottom:1rem}.user{text-align:right}form{display:flex;gap:.5rem}input{flex:1;padding:.7rem}
+</style>
+<h1>Chatbot</h1>
+<div id="chat" aria-live="polite"></div>
+<form><input id="message" placeholder="Type a message…" required><button>Send</button></form>
+<script>
+document.querySelector('form').onsubmit=async e=>{e.preventDefault();const input=document.querySelector('#message'),chat=document.querySelector('#chat'),button=e.target.querySelector('button'),user=document.createElement('p');user.className='user';user.textContent=input.value;chat.append(user);button.disabled=true;try{const response=await fetch('/chat?message='+encodeURIComponent(input.value),{method:'POST'});if(!response.ok)throw Error(`Request failed (${response.status})`);const reply=document.createElement('p');reply.textContent=await response.json();chat.append(reply);input.value=''}catch(error){const reply=document.createElement('p');reply.textContent=`Error: ${error.message}`;chat.append(reply)}finally{button.disabled=false;chat.scrollTop=chat.scrollHeight;input.focus()}};
+</script>
