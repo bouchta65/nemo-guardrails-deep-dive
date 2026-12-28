@@ -2,3 +2,4 @@ fastapi
 mcp[cli]
 python-dotenv
 google-genai
+uvicorn
